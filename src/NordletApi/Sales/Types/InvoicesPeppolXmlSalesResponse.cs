@@ -20,6 +20,9 @@ public record InvoicesPeppolXmlSalesResponse : IJsonOnDeserialized
     [JsonPropertyName("data")]
     public required string Data { get; set; }
 
+    [JsonPropertyName("sha256")]
+    public required string Sha256 { get; set; }
+
     [JsonPropertyName("senderId")]
     public required string SenderId { get; set; }
 

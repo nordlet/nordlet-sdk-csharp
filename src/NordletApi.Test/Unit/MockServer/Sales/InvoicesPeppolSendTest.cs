@@ -46,7 +46,7 @@ public class InvoicesPeppolSendTest : BaseMockServerTest
             );
 
         var response = await Client.Sales.InvoicesPeppolSendAsync(
-            new InvoicesPeppolSendSalesRequest { Id = "x" }
+            new InvoicesPeppolSendSalesRequest { Id = "x", ExpectedSha256 = null }
         );
         JsonAssert.AreEqual(response, mockResponse);
     }

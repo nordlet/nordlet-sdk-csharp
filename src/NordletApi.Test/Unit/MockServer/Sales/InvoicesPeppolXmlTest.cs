@@ -23,6 +23,7 @@ public class InvoicesPeppolXmlTest : BaseMockServerTest
               "fileName": "fileName",
               "contentType": "contentType",
               "data": "data",
+              "sha256": "sha256",
               "senderId": "senderId",
               "receiverId": "receiverId"
             }
@@ -64,6 +65,7 @@ public class InvoicesPeppolXmlTest : BaseMockServerTest
               "fileName": "fileName",
               "contentType": "contentType",
               "data": "data",
+              "sha256": "sha256",
               "senderId": "senderId",
               "receiverId": "receiverId"
             }
