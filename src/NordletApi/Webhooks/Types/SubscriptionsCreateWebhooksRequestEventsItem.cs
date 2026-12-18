@@ -17,6 +17,9 @@ public readonly record struct SubscriptionsCreateWebhooksRequestEventsItem : ISt
         Values.BankFeedSynced
     );
 
+    public static readonly SubscriptionsCreateWebhooksRequestEventsItem DocumentCaptureKsefReceived =
+        new(Values.DocumentCaptureKsefReceived);
+
     public static readonly SubscriptionsCreateWebhooksRequestEventsItem DocumentCapturePeppolReceived =
         new(Values.DocumentCapturePeppolReceived);
 
@@ -119,6 +122,15 @@ public readonly record struct SubscriptionsCreateWebhooksRequestEventsItem : ISt
 
     public static readonly SubscriptionsCreateWebhooksRequestEventsItem RevenueRecognitionPosted =
         new(Values.RevenueRecognitionPosted);
+
+    public static readonly SubscriptionsCreateWebhooksRequestEventsItem SaleInvoiceEinvoiceAccepted =
+        new(Values.SaleInvoiceEinvoiceAccepted);
+
+    public static readonly SubscriptionsCreateWebhooksRequestEventsItem SaleInvoiceEinvoiceFailed =
+        new(Values.SaleInvoiceEinvoiceFailed);
+
+    public static readonly SubscriptionsCreateWebhooksRequestEventsItem SaleInvoiceEinvoiceRejected =
+        new(Values.SaleInvoiceEinvoiceRejected);
 
     public static readonly SubscriptionsCreateWebhooksRequestEventsItem SaleInvoiceEinvoiceSent =
         new(Values.SaleInvoiceEinvoiceSent);
@@ -301,6 +313,8 @@ public readonly record struct SubscriptionsCreateWebhooksRequestEventsItem : ISt
 
         public const string BankFeedSynced = "bank_feed.synced";
 
+        public const string DocumentCaptureKsefReceived = "document_capture.ksef_received";
+
         public const string DocumentCapturePeppolReceived = "document_capture.peppol_received";
 
         public const string FilingFailed = "filing.failed";
@@ -356,6 +370,12 @@ public readonly record struct SubscriptionsCreateWebhooksRequestEventsItem : ISt
         public const string RevenueRecognitionModified = "revenue_recognition.modified";
 
         public const string RevenueRecognitionPosted = "revenue_recognition.posted";
+
+        public const string SaleInvoiceEinvoiceAccepted = "sale_invoice.einvoice_accepted";
+
+        public const string SaleInvoiceEinvoiceFailed = "sale_invoice.einvoice_failed";
+
+        public const string SaleInvoiceEinvoiceRejected = "sale_invoice.einvoice_rejected";
 
         public const string SaleInvoiceEinvoiceSent = "sale_invoice.einvoice_sent";
 

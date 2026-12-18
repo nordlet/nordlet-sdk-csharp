@@ -75,6 +75,30 @@ public class InvoicesCreateTest : BaseMockServerTest
               "seriesLabel": "seriesLabel",
               "discountPercent": "discountPercent",
               "orderNumber": "orderNumber",
+              "advanceOrder": {
+                "lines": [
+                  {
+                    "description": "x",
+                    "unit": "x",
+                    "quantity": "quantity",
+                    "unitPriceExclVat": "unitPriceExclVat",
+                    "netAmount": "netAmount",
+                    "vatAmount": "vatAmount",
+                    "vatClassifierCode": "x",
+                    "vatRatePercent": "vatRatePercent"
+                  },
+                  {
+                    "description": "x",
+                    "unit": "x",
+                    "quantity": "quantity",
+                    "unitPriceExclVat": "unitPriceExclVat",
+                    "netAmount": "netAmount",
+                    "vatAmount": "vatAmount",
+                    "vatClassifierCode": "x",
+                    "vatRatePercent": "vatRatePercent"
+                  }
+                ]
+              },
               "issuedByName": "issuedByName",
               "issuedByTitle": "issuedByTitle",
               "receivedByName": "receivedByName",
@@ -297,6 +321,7 @@ public class InvoicesCreateTest : BaseMockServerTest
                 SalesTaxPercent = null,
                 SalesTaxJurisdiction = null,
                 DeliveryAddress = null,
+                AdvanceOrder = null,
                 Lines = new List<InvoicesCreateSalesRequestLinesItem>()
                 {
                     new InvoicesCreateSalesRequestLinesItem
@@ -408,6 +433,18 @@ public class InvoicesCreateTest : BaseMockServerTest
               "seriesLabel": "seriesLabel",
               "discountPercent": "discountPercent",
               "orderNumber": "orderNumber",
+              "advanceOrder": {
+                "lines": [
+                  {
+                    "description": "description",
+                    "quantity": "121.0000",
+                    "unitPriceExclVat": "121.0000",
+                    "netAmount": "121.00",
+                    "vatAmount": "121.00",
+                    "vatRatePercent": "121.00"
+                  }
+                ]
+              },
               "issuedByName": "issuedByName",
               "issuedByTitle": "issuedByTitle",
               "receivedByName": "receivedByName",

@@ -129,6 +129,12 @@ public record InvoicesCreateSalesRequest
     [JsonPropertyName("deliveryAddress")]
     public InvoicesCreateSalesRequestDeliveryAddress? DeliveryAddress { get; set; }
 
+    /// <summary>
+    /// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+    /// </summary>
+    [JsonPropertyName("advanceOrder")]
+    public InvoicesCreateSalesRequestAdvanceOrder? AdvanceOrder { get; set; }
+
     [JsonPropertyName("lines")]
     public IEnumerable<InvoicesCreateSalesRequestLinesItem> Lines { get; set; } =
         new List<InvoicesCreateSalesRequestLinesItem>();

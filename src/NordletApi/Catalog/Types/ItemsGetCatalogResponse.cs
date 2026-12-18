@@ -118,6 +118,9 @@ public record ItemsGetCatalogResponse : IJsonOnDeserialized
     [JsonPropertyName("isReturnable")]
     public required bool IsReturnable { get; set; }
 
+    [JsonPropertyName("plAnnex15")]
+    public required bool PlAnnex15 { get; set; }
+
     [JsonPropertyName("commentRequired")]
     public required bool CommentRequired { get; set; }
 

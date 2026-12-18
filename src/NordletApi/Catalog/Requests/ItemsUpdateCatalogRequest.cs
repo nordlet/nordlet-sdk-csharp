@@ -117,6 +117,12 @@ public record ItemsUpdateCatalogRequest
     [JsonPropertyName("isReturnable")]
     public bool? IsReturnable { get; set; }
 
+    /// <summary>
+    /// True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
+    /// </summary>
+    [JsonPropertyName("plAnnex15")]
+    public bool? PlAnnex15 { get; set; }
+
     [JsonPropertyName("commentRequired")]
     public bool? CommentRequired { get; set; }
 
