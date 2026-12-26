@@ -48,6 +48,10 @@ public class LoginLinkRequestTest : BaseMockServerTest
                 AcceptTerms = null,
                 AcceptDpa = null,
                 ReferralCode = null,
+                PromoCode = null,
+                UtmSource = null,
+                UtmMedium = null,
+                UtmCampaign = null,
                 App = null,
             }
         );

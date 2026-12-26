@@ -21,6 +21,18 @@ public record LoginLinkRequestAccountRequest
     [JsonPropertyName("referralCode")]
     public string? ReferralCode { get; set; }
 
+    [JsonPropertyName("promoCode")]
+    public string? PromoCode { get; set; }
+
+    [JsonPropertyName("utmSource")]
+    public string? UtmSource { get; set; }
+
+    [JsonPropertyName("utmMedium")]
+    public string? UtmMedium { get; set; }
+
+    [JsonPropertyName("utmCampaign")]
+    public string? UtmCampaign { get; set; }
+
     [JsonPropertyName("app")]
     public LoginLinkRequestAccountRequestApp? App { get; set; }
 

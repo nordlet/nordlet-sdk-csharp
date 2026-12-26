@@ -3,7 +3,7 @@ namespace NordletApi;
 public partial interface IAccountClient
 {
     /// <summary>
-    /// Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa` and `referralCode` are stored with the link and used when the address has no account yet.
+    /// Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa`, `referralCode`, `promoCode`, `utmSource`, `utmMedium` and `utmCampaign` are stored with the link and used when the address has no account yet.
     /// </summary>
     WithRawResponseTask<LoginLinkRequestAccountResponse> LoginLinkRequestAsync(
         LoginLinkRequestAccountRequest request,
@@ -381,6 +381,15 @@ public partial interface IAccountClient
     );
 
     /// <summary>
+    /// Record product feedback, bug reports or workflow friction from the signed-in user, an API client or an MCP assistant. Optionally names the `operation` where the issue happened; when a company is selected, its id is stored with the report.
+    /// </summary>
+    WithRawResponseTask<FeedbackSubmitAccountResponse> FeedbackSubmitAsync(
+        FeedbackSubmitAccountRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Check an OAuth authorization request of an app that wants to connect to Nordlet (such as Claude) and return the name the app registered, the address the signed-in person is sent back to and the scopes asked for. Refused with 422 when the request is invalid: unknown app, redirect address not registered for it, no PKCE (S256), unknown scope or a resource other than the MCP server.
     /// </summary>
     WithRawResponseTask<OauthAuthorizeDescribeAccountResponse> OauthAuthorizeDescribeAsync(
@@ -403,6 +412,15 @@ public partial interface IAccountClient
     /// </summary>
     WithRawResponseTask<OauthAuthorizeDenyAccountResponse> OauthAuthorizeDenyAsync(
         OauthAuthorizeDenyAccountRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Return which social sign-in providers (Google and GitHub) are configured on this server.
+    /// </summary>
+    WithRawResponseTask<OauthProvidersAccountResponse> OauthProvidersAsync(
+        OauthProvidersAccountRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

@@ -95,6 +95,7 @@ public class CompaniesCreateTest : BaseMockServerTest
                 CountryCode = null,
                 BaseCurrency = null,
                 IsSandbox = null,
+                SeedSampleData = null,
                 CashBasis = null,
             }
         );

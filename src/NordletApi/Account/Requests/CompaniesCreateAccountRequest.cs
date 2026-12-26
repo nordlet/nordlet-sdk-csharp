@@ -169,6 +169,12 @@ public record CompaniesCreateAccountRequest
     public bool? IsSandbox { get; set; }
 
     /// <summary>
+    /// When `isSandbox` is true, preload one sample customer, one consulting service item and one draft invoice so the sandbox is ready to explore immediately
+    /// </summary>
+    [JsonPropertyName("seedSampleData")]
+    public bool? SeedSampleData { get; set; }
+
+    /// <summary>
     /// The company determines its profit on a cash basis (receipts and payments, in Germany the Einnahmenüberschussrechnung of § 4 Abs. 3 EStG); it gets the cash-basis returns in its filing calendar (immutable after creation)
     /// </summary>
     [JsonPropertyName("cashBasis")]

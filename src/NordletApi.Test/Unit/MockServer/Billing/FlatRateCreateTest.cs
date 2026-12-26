@@ -44,6 +44,7 @@ public class FlatRateCreateTest : BaseMockServerTest
             {
                 Locale = null,
                 Plan = null,
+                Interval = null,
                 ConvertCompanyId = null,
             }
         );
