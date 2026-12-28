@@ -26,6 +26,12 @@ public record RunsGetPayrollResponseLinesItemAdditionsItem : IJsonOnDeserialized
     [JsonPropertyName("hours")]
     public string? Hours { get; set; }
 
+    [JsonPropertyName("periodFrom")]
+    public string? PeriodFrom { get; set; }
+
+    [JsonPropertyName("periodTo")]
+    public string? PeriodTo { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

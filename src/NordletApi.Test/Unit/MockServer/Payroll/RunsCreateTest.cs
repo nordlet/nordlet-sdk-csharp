@@ -79,14 +79,18 @@ public class RunsCreateTest : BaseMockServerTest
                       "amount": "amount",
                       "taxable": true,
                       "paymentType": "paymentType",
-                      "hours": "hours"
+                      "hours": "hours",
+                      "periodFrom": "periodFrom",
+                      "periodTo": "periodTo"
                     },
                     {
                       "name": "name",
                       "amount": "amount",
                       "taxable": true,
                       "paymentType": "paymentType",
-                      "hours": "hours"
+                      "hours": "hours",
+                      "periodFrom": "periodFrom",
+                      "periodTo": "periodTo"
                     }
                   ],
                   "deductions": [
@@ -141,14 +145,18 @@ public class RunsCreateTest : BaseMockServerTest
                       "amount": "amount",
                       "taxable": true,
                       "paymentType": "paymentType",
-                      "hours": "hours"
+                      "hours": "hours",
+                      "periodFrom": "periodFrom",
+                      "periodTo": "periodTo"
                     },
                     {
                       "name": "name",
                       "amount": "amount",
                       "taxable": true,
                       "paymentType": "paymentType",
-                      "hours": "hours"
+                      "hours": "hours",
+                      "periodFrom": "periodFrom",
+                      "periodTo": "periodTo"
                     }
                   ],
                   "deductions": [
