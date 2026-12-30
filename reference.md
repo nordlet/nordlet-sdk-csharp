@@ -25121,6 +25121,60 @@ await client.Hr.LeaveBalancesListAsync(new LeaveBalancesListHrRequest());
 </dl>
 </details>
 
+<details><summary><code>client.Hr.<a href="/src/NordletApi/Hr/HrClient.cs">IncapacityCertificatesTypesAsync</a>(IncapacityCertificatesTypesHrRequest { ... }) -> WithRawResponseTask&lt;IncapacityCertificatesTypesHrResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Hr.IncapacityCertificatesTypesAsync(new IncapacityCertificatesTypesHrRequest());
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `IncapacityCertificatesTypesHrRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Hr.<a href="/src/NordletApi/Hr/HrClient.cs">IncapacityCertificatesCreateAsync</a>(IncapacityCertificatesCreateHrRequest { ... }) -> WithRawResponseTask&lt;IncapacityCertificatesCreateHrResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -25133,7 +25187,7 @@ await client.Hr.LeaveBalancesListAsync(new LeaveBalancesListHrRequest());
 <dl>
 <dd>
 
-Records a sick-leave certificate of an employee. Answers 422 when `toDate` is before `fromDate`. `payroll/runs/create` warns when a certificate covers working days of a month that has no timesheet.
+Records a typed incapacity or absence certificate of an employee. Pass `type` from `hr/incapacity-certificates/types` so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; `reason` is an optional human-readable note. Answers 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
 </dd>
 </dl>
 </dd>
@@ -25183,6 +25237,118 @@ await client.Hr.IncapacityCertificatesCreateAsync(
 </dl>
 </details>
 
+<details><summary><code>client.Hr.<a href="/src/NordletApi/Hr/HrClient.cs">IncapacityCertificatesUpdateAsync</a>(IncapacityCertificatesUpdateHrRequest { ... }) -> WithRawResponseTask&lt;IncapacityCertificatesUpdateHrResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an existing incapacity certificate (for example to set its `type` from `hr/incapacity-certificates/types` or adjust its dates). Answers 404 when not found and 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Hr.IncapacityCertificatesUpdateAsync(
+    new IncapacityCertificatesUpdateHrRequest { Id = "id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `IncapacityCertificatesUpdateHrRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Hr.<a href="/src/NordletApi/Hr/HrClient.cs">IncapacityCertificatesDeleteAsync</a>(IncapacityCertificatesDeleteHrRequest { ... }) -> WithRawResponseTask&lt;IncapacityCertificatesDeleteHrResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an incapacity certificate.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Hr.IncapacityCertificatesDeleteAsync(
+    new IncapacityCertificatesDeleteHrRequest { Id = "id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `IncapacityCertificatesDeleteHrRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Hr.<a href="/src/NordletApi/Hr/HrClient.cs">IncapacityCertificatesListAsync</a>(IncapacityCertificatesListHrRequest { ... }) -> WithRawResponseTask&lt;IncapacityCertificatesListHrResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -25195,7 +25361,7 @@ await client.Hr.IncapacityCertificatesCreateAsync(
 <dl>
 <dd>
 
-Lists incapacity certificates; filterable by `employeeId` and `number`, sortable by `fromDate` and `number`.
+Lists incapacity certificates; filterable by `employeeId`, `number` and `type`, sortable by `fromDate` and `number`.
 </dd>
 </dl>
 </dd>
@@ -27522,6 +27688,66 @@ await client.Payroll.PaymentsExportAsync(
 <dd>
 
 **request:** `PaymentsExportPayrollRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Payroll.<a href="/src/NordletApi/Payroll/PayrollClient.cs">TerminationsCalculateAsync</a>(TerminationsCalculatePayrollRequest { ... }) -> WithRawResponseTask&lt;TerminationsCalculatePayrollResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing & exit certificate deadlines) for any supported Nordlet country.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Payroll.TerminationsCalculateAsync(
+    new TerminationsCalculatePayrollRequest
+    {
+        EmployeeId = "employeeId",
+        TerminationDate = new DateOnly(2026, 7, 1),
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `TerminationsCalculatePayrollRequest` 
     
 </dd>
 </dl>
@@ -42679,7 +42905,7 @@ await client.Account.CompaniesContextAsync(new CompaniesContextAccountRequest())
 <dl>
 <dd>
 
-Change the profile of the active company; owners and admins may call it. Only the fields sent are changed, and the nullable ones can be sent as null to clear them. `logo` stores a base64-encoded image as a file of the company and sets `logoFileId`. The country, base currency, sandbox flag and cash-basis flag are fixed at creation. Refused with 422 when, with the stored values, the company would have both `fiscalYearEndDay` and `fiscalYearWeekday`, or `fiscalYearWeekday` without `fiscalYearWeekRule`. `identifiers` replaces the stored set; an entry that is not an identifier of a company in the company's country or does not have its format is refused with 422. An API key changes the company named in the `x-nordlet-company` header, needs the `account:write` scope and the owner or admin role there, and may send only `code`, `vatCode`, `smeExemptionNumber`, `identifiers`, `legalForm`, `registryName`, `incorporatedOn`, `shareCapital`, `address`, `email`, `phone`, `accountsKeptBy`, `bookkeeperName`, `auditorName`, `auditorRegistrationNumber`, `auditRequired`; any other field is refused with 403.
+Change the profile of the active company; owners and admins may call it. Only the fields sent are changed, and the nullable ones can be sent as null to clear them. `logo` stores a base64-encoded image as a file of the company and sets `logoFileId`. The country, base currency, sandbox flag and cash-basis flag are fixed at creation. Refused with 422 when, with the stored values, the company would have both `fiscalYearEndDay` and `fiscalYearWeekday`, or `fiscalYearWeekday` without `fiscalYearWeekRule`. `identifiers` replaces the stored set; an entry that is not an identifier of a company in the company's country or does not have its format is refused with 422. An API key changes the company named in the `x-nordlet-company` header, needs the `account:admin` scope and the owner or admin role there, and may send only `code`, `vatCode`, `smeExemptionNumber`, `identifiers`, `filingOptions`, `legalForm`, `registryName`, `incorporatedOn`, `shareCapital`, `address`, `email`, `phone`, `accountsKeptBy`, `bookkeeperName`, `auditorName`, `auditorRegistrationNumber`, `auditRequired`; any other field is refused with 403.
 </dd>
 </dl>
 </dd>

@@ -29,7 +29,7 @@ public record HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazol
     public required string PriorFourQuartersTotalBase { get; set; }
 
     [JsonPropertyName("priorFourQuartersInsuredMonths")]
-    public required long PriorFourQuartersInsuredMonths { get; set; }
+    public required double PriorFourQuartersInsuredMonths { get; set; }
 
     [JsonPropertyName("paternityLeaveDays")]
     public required long PaternityLeaveDays { get; set; }

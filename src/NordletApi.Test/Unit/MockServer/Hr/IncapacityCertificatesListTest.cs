@@ -26,8 +26,13 @@ public class IncapacityCertificatesListTest : BaseMockServerTest
                   "number": "number",
                   "fromDate": "2023-01-15",
                   "toDate": "2023-01-15",
+                  "type": "type",
                   "reason": "reason",
-                  "notes": "notes"
+                  "notes": "notes",
+                  "referenceBaseOverride": "referenceBaseOverride",
+                  "subrogation": true,
+                  "stateBenefitAmount": "stateBenefitAmount",
+                  "priorLinkedCertId": "priorLinkedCertId"
                 },
                 {
                   "id": "x",
@@ -36,8 +41,13 @@ public class IncapacityCertificatesListTest : BaseMockServerTest
                   "number": "number",
                   "fromDate": "2023-01-15",
                   "toDate": "2023-01-15",
+                  "type": "type",
                   "reason": "reason",
-                  "notes": "notes"
+                  "notes": "notes",
+                  "referenceBaseOverride": "referenceBaseOverride",
+                  "subrogation": true,
+                  "stateBenefitAmount": "stateBenefitAmount",
+                  "priorLinkedCertId": "priorLinkedCertId"
                 }
               ],
               "page": 1000000,
@@ -100,8 +110,13 @@ public class IncapacityCertificatesListTest : BaseMockServerTest
                   "number": "number",
                   "fromDate": "2026-07-01",
                   "toDate": "2026-07-01",
+                  "type": "type",
                   "reason": "reason",
-                  "notes": "notes"
+                  "notes": "notes",
+                  "referenceBaseOverride": "referenceBaseOverride",
+                  "subrogation": true,
+                  "stateBenefitAmount": "stateBenefitAmount",
+                  "priorLinkedCertId": "priorLinkedCertId"
                 }
               ],
               "page": 1000000,

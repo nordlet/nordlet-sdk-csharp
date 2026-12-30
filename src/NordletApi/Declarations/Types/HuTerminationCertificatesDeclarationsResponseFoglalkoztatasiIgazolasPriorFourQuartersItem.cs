@@ -19,7 +19,7 @@ public record HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazol
     public required string ContributionBase { get; set; }
 
     [JsonPropertyName("insuredMonths")]
-    public required long InsuredMonths { get; set; }
+    public required double InsuredMonths { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

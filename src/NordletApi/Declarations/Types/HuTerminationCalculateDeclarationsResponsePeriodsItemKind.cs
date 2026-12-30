@@ -15,6 +15,9 @@ public readonly record struct HuTerminationCalculateDeclarationsResponsePeriodsI
         Values.Worked
     );
 
+    public static readonly HuTerminationCalculateDeclarationsResponsePeriodsItemKind SickEmployer =
+        new(Values.SickEmployer);
+
     public static readonly HuTerminationCalculateDeclarationsResponsePeriodsItemKind Release = new(
         Values.Release
     );
@@ -125,6 +128,8 @@ public readonly record struct HuTerminationCalculateDeclarationsResponsePeriodsI
     public static class Values
     {
         public const string Worked = "worked";
+
+        public const string SickEmployer = "sick_employer";
 
         public const string Release = "release";
     }

@@ -52,16 +52,16 @@ public class HuTerminationCertificatesTest : BaseMockServerTest
                   {
                     "quarter": "quarter",
                     "contributionBase": "contributionBase",
-                    "insuredMonths": 1000000
+                    "insuredMonths": 1.1
                   },
                   {
                     "quarter": "quarter",
                     "contributionBase": "contributionBase",
-                    "insuredMonths": 1000000
+                    "insuredMonths": 1.1
                   }
                 ],
                 "priorFourQuartersTotalBase": "priorFourQuartersTotalBase",
-                "priorFourQuartersInsuredMonths": 1000000,
+                "priorFourQuartersInsuredMonths": 1.1,
                 "paternityLeaveDays": 1000000,
                 "parentalLeaveDays": 1000000,
                 "unpaidLeaveOver30Days": 1000000,
@@ -238,11 +238,11 @@ public class HuTerminationCertificatesTest : BaseMockServerTest
                   {
                     "quarter": "quarter",
                     "contributionBase": "contributionBase",
-                    "insuredMonths": 1000000
+                    "insuredMonths": 1.1
                   }
                 ],
                 "priorFourQuartersTotalBase": "priorFourQuartersTotalBase",
-                "priorFourQuartersInsuredMonths": 1000000,
+                "priorFourQuartersInsuredMonths": 1.1,
                 "paternityLeaveDays": 1000000,
                 "parentalLeaveDays": 1000000,
                 "unpaidLeaveOver30Days": 1000000,

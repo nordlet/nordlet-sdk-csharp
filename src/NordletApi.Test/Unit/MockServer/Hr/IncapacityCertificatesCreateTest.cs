@@ -29,8 +29,13 @@ public class IncapacityCertificatesCreateTest : BaseMockServerTest
               "number": "number",
               "fromDate": "2023-01-15",
               "toDate": "2023-01-15",
+              "type": "type",
               "reason": "reason",
-              "notes": "notes"
+              "notes": "notes",
+              "referenceBaseOverride": "referenceBaseOverride",
+              "subrogation": true,
+              "stateBenefitAmount": "stateBenefitAmount",
+              "priorLinkedCertId": "priorLinkedCertId"
             }
             """;
 
@@ -58,8 +63,13 @@ public class IncapacityCertificatesCreateTest : BaseMockServerTest
                 Number = "x",
                 FromDate = new DateOnly(2023, 1, 15),
                 ToDate = new DateOnly(2023, 1, 15),
+                Type = null,
                 Reason = null,
                 Notes = null,
+                ReferenceBaseOverride = null,
+                Subrogation = null,
+                StateBenefitAmount = null,
+                PriorLinkedCertId = null,
             }
         );
         JsonAssert.AreEqual(response, mockResponse);
@@ -85,8 +95,13 @@ public class IncapacityCertificatesCreateTest : BaseMockServerTest
               "number": "number",
               "fromDate": "2026-07-01",
               "toDate": "2026-07-01",
+              "type": "type",
               "reason": "reason",
-              "notes": "notes"
+              "notes": "notes",
+              "referenceBaseOverride": "referenceBaseOverride",
+              "subrogation": true,
+              "stateBenefitAmount": "stateBenefitAmount",
+              "priorLinkedCertId": "priorLinkedCertId"
             }
             """;
 

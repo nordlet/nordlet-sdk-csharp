@@ -136,4 +136,13 @@ public partial interface IPayrollClient
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing & exit certificate deadlines) for any supported Nordlet country.
+    /// </summary>
+    WithRawResponseTask<TerminationsCalculatePayrollResponse> TerminationsCalculateAsync(
+        TerminationsCalculatePayrollRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
 }

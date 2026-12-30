@@ -138,7 +138,16 @@ public partial interface IHrClient
     );
 
     /// <summary>
-    /// Records a sick-leave certificate of an employee. Answers 422 when `toDate` is before `fromDate`. `payroll/runs/create` warns when a certificate covers working days of a month that has no timesheet.
+    /// Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+    /// </summary>
+    WithRawResponseTask<IncapacityCertificatesTypesHrResponse> IncapacityCertificatesTypesAsync(
+        IncapacityCertificatesTypesHrRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Records a typed incapacity or absence certificate of an employee. Pass `type` from `hr/incapacity-certificates/types` so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; `reason` is an optional human-readable note. Answers 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
     /// </summary>
     WithRawResponseTask<IncapacityCertificatesCreateHrResponse> IncapacityCertificatesCreateAsync(
         IncapacityCertificatesCreateHrRequest request,
@@ -147,7 +156,25 @@ public partial interface IHrClient
     );
 
     /// <summary>
-    /// Lists incapacity certificates; filterable by `employeeId` and `number`, sortable by `fromDate` and `number`.
+    /// Updates an existing incapacity certificate (for example to set its `type` from `hr/incapacity-certificates/types` or adjust its dates). Answers 404 when not found and 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
+    /// </summary>
+    WithRawResponseTask<IncapacityCertificatesUpdateHrResponse> IncapacityCertificatesUpdateAsync(
+        IncapacityCertificatesUpdateHrRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Deletes an incapacity certificate.
+    /// </summary>
+    WithRawResponseTask<IncapacityCertificatesDeleteHrResponse> IncapacityCertificatesDeleteAsync(
+        IncapacityCertificatesDeleteHrRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Lists incapacity certificates; filterable by `employeeId`, `number` and `type`, sortable by `fromDate` and `number`.
     /// </summary>
     WithRawResponseTask<IncapacityCertificatesListHrResponse> IncapacityCertificatesListAsync(
         IncapacityCertificatesListHrRequest request,
