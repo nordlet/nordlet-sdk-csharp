@@ -84,6 +84,15 @@ public partial interface IPayrollClient
     );
 
     /// <summary>
+    /// Renders detailed PDF payslips (bérlap / bérjegyzék) for a payroll run: either for a single employee (`employeeId`) or combined into one multi-page PDF for the entire company (omit `employeeId`). Works on both `draft` (pre-approval review without posting to accounting, clearly marked as DRAFT) and `approved` runs. When a line includes multi-month `periodFrom`/`periodTo` additions (such as a cross-year termination settlement paid in one run), each payslip automatically displays the per-period breakdown (gross, income tax, employee contributions, employer taxes, and net pay per month) alongside combined totals. Returns base64-encoded PDF in `data` plus structured `pages[].periodBreakdowns`.
+    /// </summary>
+    WithRawResponseTask<RunsPayslipPdfPayrollResponse> RunsPayslipPdfAsync(
+        RunsPayslipPdfPayrollRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Lists payroll runs without their lines; filterable by `status`, `year`, `month`, `frequency` and `taxYear`, sortable by `createdAt`, `year`, `month`, `period` (the year, then the month), `periodStart`, `status`, `grossTotal`, `incomeTaxTotal`, `contributions` (the employee plus the employer contributions) and `netTotal`.
     /// </summary>
     WithRawResponseTask<RunsListPayrollResponse> RunsListAsync(

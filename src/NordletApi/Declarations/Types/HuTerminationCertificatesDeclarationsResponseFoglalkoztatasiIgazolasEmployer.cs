@@ -18,8 +18,14 @@ public record HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazol
     [JsonPropertyName("taxNumber")]
     public string? TaxNumber { get; set; }
 
+    [JsonPropertyName("teaorCode")]
+    public string? TeaorCode { get; set; }
+
     [JsonPropertyName("address")]
     public string? Address { get; set; }
+
+    [JsonPropertyName("predecessor")]
+    public HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor? Predecessor { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

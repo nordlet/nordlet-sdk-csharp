@@ -15,6 +15,12 @@ public record HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazol
     [JsonPropertyName("contractNo")]
     public string? ContractNo { get; set; }
 
+    [JsonPropertyName("contractType")]
+    public HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType? ContractType { get; set; }
+
+    [JsonPropertyName("employmentTypeLabel")]
+    public required string EmploymentTypeLabel { get; set; }
+
     [JsonPropertyName("employmentCode")]
     public required string EmploymentCode { get; set; }
 

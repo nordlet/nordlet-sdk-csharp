@@ -15,8 +15,17 @@ public record HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazol
     [JsonPropertyName("name")]
     public required string Name { get; set; }
 
+    [JsonPropertyName("birthName")]
+    public string? BirthName { get; set; }
+
+    [JsonPropertyName("birthPlace")]
+    public string? BirthPlace { get; set; }
+
     [JsonPropertyName("birthDate")]
     public DateOnly? BirthDate { get; set; }
+
+    [JsonPropertyName("motherName")]
+    public string? MotherName { get; set; }
 
     [JsonPropertyName("taxId")]
     public string? TaxId { get; set; }

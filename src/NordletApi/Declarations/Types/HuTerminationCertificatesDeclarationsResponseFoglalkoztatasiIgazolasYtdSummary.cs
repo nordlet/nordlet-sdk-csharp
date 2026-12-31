@@ -15,6 +15,12 @@ public record HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazol
     [JsonPropertyName("taxYear")]
     public required long TaxYear { get; set; }
 
+    [JsonPropertyName("insurancePeriodStart")]
+    public string? InsurancePeriodStart { get; set; }
+
+    [JsonPropertyName("insurancePeriodEnd")]
+    public string? InsurancePeriodEnd { get; set; }
+
     [JsonPropertyName("grossIncome")]
     public required string GrossIncome { get; set; }
 
@@ -26,6 +32,12 @@ public record HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazol
 
     [JsonPropertyName("withheldTb")]
     public required string WithheldTb { get; set; }
+
+    [JsonPropertyName("otherPeriodContributionBase")]
+    public required string OtherPeriodContributionBase { get; set; }
+
+    [JsonPropertyName("otherPeriodWithheldTb")]
+    public required string OtherPeriodWithheldTb { get; set; }
 
     [JsonPropertyName("familyContributionRelief")]
     public required string FamilyContributionRelief { get; set; }

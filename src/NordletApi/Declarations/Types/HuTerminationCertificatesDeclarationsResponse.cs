@@ -41,6 +41,9 @@ public record HuTerminationCertificatesDeclarationsResponse : IJsonOnDeserialize
     [JsonPropertyName("letiltasiIgazolas")]
     public required HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas LetiltasiIgazolas { get; set; }
 
+    [JsonPropertyName("tartasiKotelezettsegAdatlap")]
+    public required HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap TartasiKotelezettsegAdatlap { get; set; }
+
     [JsonPropertyName("html")]
     public string? Html { get; set; }
 
